@@ -165,7 +165,7 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
    **.fillna()**
    
-   # 누락 데이터의 앞의 값으로 대체
+     누락 데이터의 앞의 값으로 대체
      df_t.embarked.fillna(method='ffill',inplace=True)
 
 
