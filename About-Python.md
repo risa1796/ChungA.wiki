@@ -87,10 +87,10 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
    **randint 으로 만들어진 배열을 데이터프레임으로 변환**
 
-  np.random.seed(0)
-  data = np.random.randint(1,101, size=(3,3)) # size에서 배열을 2차원 배열로 지정할 수 있다. 
+  ``np.random.seed(0)
+  data = np.random.randint(1,101, size=(3,3)) # size에서 배열을 2차원 배열로 지정할 수 있다. ``
 
-  df = pd.DataFrame(data, columns= ['a','b','c'], index=['d','e','f'])
+  ``df = pd.DataFrame(data, columns= ['a','b','c'], index=['d','e','f'])``
 
    **DataFrame Indexing**
 
@@ -102,13 +102,13 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
 ## 데이터프레임 내보내기/읽어오기
 
-   df.to_csv('path here' , index = None)
+   ``df.to_csv('path here' , index = None)``
 
-   df = pd.read_csv('path here')
+   ``df = pd.read_csv('path here')``
 
 ## 데이터프레임 열 삭제 
 
-   df.drop('col name', axis= 1)
+   ``df.drop('col name', axis= 1)``
   
    ! 보통 axis 가 1이면 열을 의미하고 0이면 행을 의미한다. 하지만 .drop 을 이용해서 데이터프레임 행 삭제를 할 경우,
 
@@ -153,8 +153,31 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
    [ 4.  5.  6.  7.]      -  [0. 1. 2. 3.]  = ? 
    [ 8.  9. 10. 11.]] 
 
+
    1차원 배열이 2차원 배열의 각 행마다 연산이 적용된다. 답은:
 
    array([[0., 0., 0., 0.],
          [4., 4., 4., 4.],
          [8., 8., 8., 8.]])
+
+## 데이터프레임과 Series 사이 연산
+    
+   위와 비슷하게 실행된다. (행을 기준으로 연산)
+
+## Map, Apply, Applymap 
+
+커스텀 함수(custom function)를 DataFrame에 적용하려면 map함수, apply함수, applymap함수를 사용
+
+**map함수** : DataFrame 타입이 아니라, 반드시 Series 타입에서만 사용
+
+**apply함수** : 커스텀 함수를 사용하기 위해 DataFrame에서 복수 개의 컬럼이 필요하다면, apply함수를 사용
+
+**applymap함수** : DataFrame 클래스의 함수이긴 하나, 위의 apply함수처럼 각 row(axis=1)나 각 column(axis=0)별로 작동하는 함수가 아니라, 각 요소(element)별로 작동
+마치 선형대수에서 벡터에 스칼라를 연산하면, 벡터의 요소 하나하나에 해당 연산을 해주는 것처럼(elementwise) 적용하는 DataFrame의 각 요소마다 커스텀 함수(반드시 Single vaule를 반환하는)를 수행한다고 보면 된다. applymap에 인자로 전달하는 커스텀 함수가 Single value로부터 Single value를 반환한다는 점이 중요하다.
+
+format = lambda x: '%.2f' %x
+
+frame.applymap(format)
+  
+
+`frame['e'].map(format) # map을 활용하여 column e 에다 함수를 적용한다. `
