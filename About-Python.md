@@ -52,6 +52,7 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
      })
 
     -- Numpy 배열일 경우 
+
     file_data = pd.DataFrame({
         'col1':np.array([1,2,3]),
         'col2':np.array(['a','b','c'])
@@ -84,7 +85,7 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
    - 선형대수학에서 열 벡터(m x 1 행렬)는 m 원소들의 단일 열 행렬
    - 행 벡터(1 x m 행렬)은 m원소들의 단일 행 행렬
 
-   **배열을 데이터프레임으로 변환**
+   **randint 으로 만들어진 배열을 데이터프레임으로 변환**
 
   np.random.seed(0)
   data = np.random.randint(1,101, size=(3,3)) # size에서 배열을 2차원 배열로 지정할 수 있다. 
