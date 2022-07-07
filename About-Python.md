@@ -161,6 +161,14 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
   df.열이름.unique() 
 
+## 데이터프레임에 있는 null 값을 그 주위 값으로 채우기
+
+   **.fillna()**
+   
+   # 누락 데이터의 앞의 값으로 대체
+     df_t.embarked.fillna(method='ffill',inplace=True)
+
+
 ***
 
 
@@ -263,6 +271,31 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
        group_x = groupbyobject.get_group(('클래스1','클래스2'))
 
+
+
+    ! 여러 함수 및 연산을 동시에 적용하고 싶은 경우, .agg() 함수를 사용한다. (함수 매핑)
+
+     ` groupbyobject.agg(['연산1','연산2']) `
+
+
+      각 열마다 다른 연산을 적용하고 싶은 경우, 
+      groupbyobject.agg({'열이름':'연산1', '열이름2':연산2})
+
+
+      groupby한 결과에 filter란 조건 함수를 적용해서 필터링할 수 있다. 
+      groupbyobject.filter(lambda x : len(x) > 200)  # group by 한 객체들 중에서 길이가 200이 넘는 객체들만 
+
+     
+## Pivot Table
+
+      pd.pivot_table(df, 
+                     index:  ,
+                     columns:   ,
+                     values:     ,
+                     aggfunc:     )
+
+
+    
 ***
 
 
