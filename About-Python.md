@@ -143,6 +143,11 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
   df.transpose()으로 행과 열의 위치가 바뀐다.
 
 
+## 데이터프레임 특정 열의 값 빈도수 
+
+   df.열이름.value_counts()
+
+
 ## 데이터프레임 인덱스 세팅하기 
 
   df.set_index('인덱스로 지정할 열이름',inplace=True)
@@ -285,4 +290,31 @@ import datetime
 
       pd.date_range('2000-01-01','2000-01-03 23:59', freq='4h')  # 정해진 날짜 범위내 4시간씩 차이로 출력
 
+## 범주화 
 
+   예시) titanic 데이터셋에서 age 컬럼을 범주화한다. 
+
+`def get_category(x):`
+
+    `cat = ''`
+
+    `if x <20:`
+
+        `cat = 'child'`
+
+    `elif x < 30:`
+
+        `cat = 'Young Adult'`
+
+    `elif x < 50:`
+
+        `cat = 'Adult'`
+
+    `else:`
+
+        `cat = 'Elderly'`
+
+    `return cat`
+
+
+`df['age_class'] = df.age.apply(lambda x:get_category(x))`
