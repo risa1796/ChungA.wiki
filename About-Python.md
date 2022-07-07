@@ -172,6 +172,35 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
      누락 데이터의 앞의 값으로 대체
      df_t.embarked.fillna(method='ffill',inplace=True)
 
+## .replace() 을 사용하여 특정 값들을 다른 값으로 변환할 수 있다.
+
+     df.replace([0, 1, 2, 3], 4)  # 0,1,2,3 값들을 전부 4로 바꾼다. 
+
+
+## .pipe()
+
+**   The pipe() method allows you to apply one or more functions to the DataFrame object.**
+
+`import pandas as pd`
+
+`def change_age(x):`
+  `x["age"]=[10, 20, 30]`
+  `return x`
+
+`df.pipe(change_age)`
+
+
+## .duplicated() 을 이용하여 중복 되는 값을 Boolean 값 True 로 출력한다.
+   
+   ! df.drop_duplicates() 으로 데이터프레임 안에 중복된 모든 행들을 삭제한다. 
+
+     특정 컬럼에서만 이루워지길 원하는 경우에는, df.column_name.drop_duplicates()
+     여러 컬럼일 경우, 괄호 안에 subset=['column1','column2']
+
+## 컬럼 데이터 타입 변환
+   
+   df.column1= df.column1.astype('원하는 데이터 타입')
+   df.column1.dtypes 으로 데이터 타입 확인이 가능하다.
 
 ***
 
@@ -388,3 +417,10 @@ import datetime
     ! date_range( freq= ) 에서 예를들어 원하는 특정 요일이나 시간 단위로 출력이 가능하다. 
 
       pd.date_range('2000-01-01','2000-01-03 23:59', freq='4h')  # 정해진 날짜 범위내 4시간씩 차이로 출력
+
+
+
+***
+아직 미완성!!
+import numpy as np
+count, bin_dividers = np.histogram(auto_df.horsepower, bins=3)   
