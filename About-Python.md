@@ -106,3 +106,28 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
    df = pd.read_csv('path here')
 
+## 데이터프레임 열 삭제 
+
+   df.drop('col name', axis= 1)
+  
+   ! 보통 axis 가 1이면 열을 의미하고 0이면 행을 의미한다. 하지만 .drop 을 이용해서 데이터프레임 행 삭제를 할 경우,
+
+  df.drop([행 인덱스]) 를 사용한다. 
+
+## 데이터프레임 열/인덱스 이름 수정 
+
+  df.rename(columns={'기존 이름':'새 이름', '기존 이름2':'새 이름2'}, index ={'기존 인덱스':'새 인덱스', '기존 인덱스':'새 인덱스'} , inplace = True)
+  
+  ! inplace = True 를 사용해여 기존 데이터프레임이 업데이트 될 수 있다. 
+
+## 데이터프레임 정렬
+  
+  **인덱스 정렬 **
+  df.sort_index() # default는 올림차순
+
+  **특정 열로 정렬** 
+  df.sort_values(by='열 이름', ascending= False) # descending 내림차
+
+## 데이터프레임 전치 (Transpose)
+
+  df.transpose()으로 행과 열의 위치가 바뀐다.
