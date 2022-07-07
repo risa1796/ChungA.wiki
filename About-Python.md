@@ -100,6 +100,9 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
    대괄호 안에 숫자/ 이름 하나만 있을 경우, 행으로 해석한다. 순서는 :  [행,열]
 
 
+   `df1.loc['2018-07','Start':'Low']`  # 열: 2018-07 ; 행: 'Start' 에서 'Low'
+
+
 ## 데이터프레임 내보내기/읽어오기
 
    ``df.to_csv('path here' , index = None)``
@@ -133,6 +136,10 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
   df.transpose()으로 행과 열의 위치가 바뀐다.
 
 
+## 데이터프레임 인덱스 세팅하기 
+
+  df.set_index('인덱스로 지정할 열이름',inplace=True)
+
 ***
 
 
@@ -140,8 +147,8 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
 ## Series간 연산 
 
-  sr1 = pd.Series({'a':1, 'b':2, 'c':3, 'd':4})
-  sr2 = pd.Series({'a':5, 'b':6, 'c':7, 'd':8})
+ ` sr1 = pd.Series({'a':1, 'b':2, 'c':3, 'd':4})`
+  `sr2 = pd.Series({'a':5, 'b':6, 'c':7, 'd':8})`
   
   시리즈 연산을 하게 되면 같은 인덱스에 있는 값끼리 계산하게 된다. 
 
@@ -175,9 +182,94 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 **applymap함수** : DataFrame 클래스의 함수이긴 하나, 위의 apply함수처럼 각 row(axis=1)나 각 column(axis=0)별로 작동하는 함수가 아니라, 각 요소(element)별로 작동
 마치 선형대수에서 벡터에 스칼라를 연산하면, 벡터의 요소 하나하나에 해당 연산을 해주는 것처럼(elementwise) 적용하는 DataFrame의 각 요소마다 커스텀 함수(반드시 Single vaule를 반환하는)를 수행한다고 보면 된다. applymap에 인자로 전달하는 커스텀 함수가 Single value로부터 Single value를 반환한다는 점이 중요하다.
 
-format = lambda x: '%.2f' %x
+`format = lambda x: '%.2f' %x`
 
-frame.applymap(format)
+`frame.applymap(format)`
   
 
 `frame['e'].map(format) # map을 활용하여 column e 에다 함수를 적용한다. `
+
+***
+
+# 날짜 
+
+**Python, Numpy, Pandas 날짜 타입 비교 및 정리** 
+
+Python 날짜 타입: 날짜(date)와 날짜시간(datetime)으로 클래스 분화가 되어있는게 특징
+
+Numpy와 Pandas 에서는 Timestamp 그리고 Datetime64 가 지원이 된다. 한 클래스로 날짜, 시간, 날짜시간을 알아볼 수 있다. 
+
+날짜, 시간 타입은 일반적인 정수, 실수끼리 연산할 때와 달리 단위를 가지고 있는 점 때문에 시간의 차이를 저장하는 별도의 클래스가 있다는 특징. 이를 timedelta(타임델타)라고 하는데, 날짜, 시간은 특정 시점의 시각을 표시하는 용도이고(2021년 3월 16일), 타임델타는 기간 또는 시간 차이를 표시하는 용도(5일)
+
+## 날짜 변환
+
+**Timestamp 에서 str으로 변환하기**
+
+`   import time `
+
+   `time.time # float `
+
+   `str(time.time) # 문자열로 변환`
+
+**Timestamp 에서 datetime으로 변환하기**
+ 
+    `datetime.fromtimestamp(t)`
+
+**Datetime에서 str으로 변환하기** 
+
+`   from datetime import datetime`
+
+
+   `t = datetime.now() # 현재 날짜와 시간을 가져온다`
+
+
+   `str_t = t.strftime('%Y%m%d %H:%S:%S') #strftime 은 time from str 이란 의미이다 `
+
+
+**str에서 datetime으로 변환하기 **
+
+`    s = '2021-07-20 11:13:58'`
+
+
+    `t_str = datetime.strptime(s,'%Y-%m-%d %H:%M:%S') #strptime은 str parsing to time 이란 의미이다`
+
+
+
+**datetime에서 timestamp으로 변환하기 **
+
+`     d = datetime.today()`
+
+     `timestamp = time.mktime(d.timetuple())`
+
+
+## 특정요일 구하기
+import datetime
+
+
+`def get_yoil(y,m,d):`
+
+
+    `days = ['MON','TUE','WED','THU','FRI','SAT','SUN']`
+
+
+    `return days[datetime.date(y,m,d).weekday()]`
+
+
+`get_yoil(2022,6,30)`
+
+### pd.to_datetime(데이터프레임 컬럼) 을 이용하여 DATETIME 형식으로 변환하기 
+df['New_Date'] = pd.to_datetime(df['Date'])
+
+
+### DATETIME 에서 YEAR, MONTH, DAY 만 출력하기
+
+   df['Year'] = df['Date'].dt.year
+
+
+   df['Month'] = df['Date'].dt.month
+
+
+   df['Day'] = df['Date'].dt.day
+ 
+
+### pd.date_range(start='2020-10-01', end='2020-10-20',periods=5) 날짜 범위를 출력할 수 있다. periods는 날짜 수 
