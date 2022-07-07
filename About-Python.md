@@ -152,6 +152,11 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
   df.set_index('인덱스로 지정할 열이름',inplace=True)
 
+
+## 데이터프레임 특정 열의 unique 값들 출력
+
+  df.열이름.unique() 
+
 ***
 
 
