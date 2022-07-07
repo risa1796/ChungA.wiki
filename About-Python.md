@@ -257,8 +257,9 @@ import datetime
 
 `get_yoil(2022,6,30)`
 
-### pd.to_datetime(데이터프레임 컬럼) 을 이용하여 DATETIME 형식으로 변환하기 
-df['New_Date'] = pd.to_datetime(df['Date'])
+### 데이터프레임 안에 문자열로된 날짜를 DATETIME 형식으로 변환하기 
+
+    df['New_Date'] = pd.to_datetime(df['Date'])
 
 
 ### DATETIME 에서 YEAR, MONTH, DAY 만 출력하기
@@ -270,6 +271,9 @@ df['New_Date'] = pd.to_datetime(df['Date'])
 
 
    df['Day'] = df['Date'].dt.day
- 
 
-### pd.date_range(start='2020-10-01', end='2020-10-20',periods=5) 날짜 범위를 출력할 수 있다. periods는 날짜 수 
+### pd.date_range(start='2020-10-01', end='2020-10-20',periods=5) 날짜 범위를 출력할 수 있다. periods는 출력할 날짜 수 
+    
+    ! date_range( freq= ) 에서 예를들어 원하는 특정 요일이나 시간 단위로 출력이 가능하다. 
+
+      pd.date_range('2000-01-01','2000-01-03 23:59', freq='4h')  # 정해진 날짜 범위내 4시간씩 차이로 출력
