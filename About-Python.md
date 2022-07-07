@@ -41,7 +41,7 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
     dict = df.to_dict('list')
 
-  - **리스트들을 데이터프레임으로 변환**: 
+  - **리스트/ 배열을 데이터프레임으로 변환**: 
 
     a= [1,2,3,4,5,6]
     b= ['A','A','B','B','C','C']
@@ -51,14 +51,57 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
         'col2':b
      })
 
+    -- Numpy 배열일 경우 
+    file_data = pd.DataFrame({
+        'col1':np.array([1,2,3]),
+        'col2':np.array(['a','b','c'])
+     })
+
 ## About Series 
    **Series Indexing** 
    - sr[0] : 대괄호 안에 숫자 하나만 있으면 첫번째 인덱스의 값을 출력한다.
    - sr[인덱스] : 대괄호 안에 인덱스 이름이 있으면 그 인덱스의 값을 출력한다.
-   - sr[[0/인덱스]] : 대괄호 안에 대괄호에 인덱스 값이나 이름에 있으면 인덱스와 인덱스 값이 같이 출력된다.
+   - sr[[0 or 인덱스]] : 대괄호 안에 대괄호에 인덱스 값이나 이름에 있으면 인덱스와 인덱스 값이 같이 출력된다.
    
    **Series의 이름과 인덱스의 이름 정하기**
    - sr.name= 'name' 
    - sr.index.name = 'index_name' 
 
+## About Null / None (Numpy의 nan)
+
+   - 예를 들어 sr 라는 시리즈에 있는 Atlas 인덱스의 값을 None으로 바꾸고 싶다면?
+     
+     sr.Atlas = np.nan
+
+   - null 값들을 세보고 싶다면?
+     sr.isnull()    # sr.isnull().sum() 으로 총 null 개수를 구할 수 있다. 
+
+# Dataframe
+
+   - 2 차원 배열 
+   - 열은 각각 시리즈 객체
+   - 데이터 프레임은 여러개의 열 벡터들이 같은 행 인덱스 기준으로 줄지어 결합된 2차원 백터 또는 행렬이다.
+   - 선형대수학에서 열 벡터(m x 1 행렬)는 m 원소들의 단일 열 행렬
+   - 행 벡터(1 x m 행렬)은 m원소들의 단일 행 행렬
+
+   **배열을 데이터프레임으로 변환**
+
+  np.random.seed(0)
+  data = np.random.randint(1,101, size=(3,3)) # size에서 배열을 2차원 배열로 지정할 수 있다. 
+
+  df = pd.DataFrame(data, columns= ['a','b','c'], index=['d','e','f'])
+
+   **DataFrame Indexing**
+
+   - .loc[] : 이름 인덱싱
+   - .iloc[] : 정수 인덱싱
+
+   대괄호 안에 숫자/ 이름 하나만 있을 경우, 행으로 해석한다. 순서는 :  [행,열]
+
+
+## 데이터프레임 내보내기/읽어오기
+
+   df.to_csv('path here' , index = None)
+
+   df = pd.read_csv('path here')
 
