@@ -113,6 +113,10 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 ## 데이터프레임 내보내기/읽어오기
 
    ``df.to_csv('path here' , index = None)``
+    
+     df.to_pickle( ... )
+
+     df.to_json( ... )
 
    ``df = pd.read_csv('path here')``
 
@@ -208,6 +212,60 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 
 ***
 
+## 범주화 
+
+   예시) titanic 데이터셋에서 age 컬럼을 범주화한다. 
+
+`def get_category(x):`
+
+    `cat = ''`
+
+    `if x <20:`
+
+        `cat = 'child'`
+
+    `elif x < 30:`
+
+        `cat = 'Young Adult'`
+
+    `elif x < 50:`
+
+        `cat = 'Adult'`
+
+    `else:`
+
+        `cat = 'Elderly'`
+
+    `return cat`
+
+
+`df['age_class'] = df.age.apply(lambda x:get_category(x))`
+
+## Group by
+
+    class 열 기준으로 묶는다 
+
+`    grouped = df.groupby(['열이름'])`
+
+     ! 여러 컬럼으로도 groupby 를 할 수 있다. 
+
+
+    그룹 지은 grouped에 연산 메서드를 작용해서 그룹별 예) 평균값 을 구할 수 있다. 
+
+`    average = grouped.mean()`
+
+    `max = grouped.max()`
+
+
+    ! 특정 그룹만을 선택해서 새 데이터프레임으로 저장할 수 있다. 
+
+   `   group_x = groupbyobject.get_group('클래스')`
+
+       group_x = groupbyobject.get_group(('클래스1','클래스2'))
+
+***
+
+
 # 날짜 
 
 **Python, Numpy, Pandas 날짜 타입 비교 및 정리** 
@@ -258,7 +316,6 @@ Numpy와 Pandas 에서는 Timestamp 그리고 Datetime64 가 지원이 된다. �
 
      `timestamp = time.mktime(d.timetuple())`
 
-
 ## 특정요일 구하기
 import datetime
 
@@ -294,32 +351,3 @@ import datetime
     ! date_range( freq= ) 에서 예를들어 원하는 특정 요일이나 시간 단위로 출력이 가능하다. 
 
       pd.date_range('2000-01-01','2000-01-03 23:59', freq='4h')  # 정해진 날짜 범위내 4시간씩 차이로 출력
-
-## 범주화 
-
-   예시) titanic 데이터셋에서 age 컬럼을 범주화한다. 
-
-`def get_category(x):`
-
-    `cat = ''`
-
-    `if x <20:`
-
-        `cat = 'child'`
-
-    `elif x < 30:`
-
-        `cat = 'Young Adult'`
-
-    `elif x < 50:`
-
-        `cat = 'Adult'`
-
-    `else:`
-
-        `cat = 'Elderly'`
-
-    `return cat`
-
-
-`df['age_class'] = df.age.apply(lambda x:get_category(x))`
