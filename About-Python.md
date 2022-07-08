@@ -348,9 +348,9 @@ Numpy와 Pandas 에서는 Timestamp 그리고 Datetime64 가 지원이 된다. �
 
 `   import time `
 
-   `time.time # float `
+   `time.time() # float `
 
-   `str(time.time) # 문자열로 변환`
+   `str(time.time()) # 문자열로 변환`
 
 **Timestamp 에서 datetime으로 변환하기**
  
