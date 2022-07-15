@@ -322,10 +322,10 @@ Series는 인덱스와 1대1 대응을 하고 Dataframe은 딕셔너리와 비�
 ## Pivot Table
 
       pd.pivot_table(df, 
-                     index:  ,
-                     columns:   ,
-                     values:     ,
-                     aggfunc:     )
+                     index=  ,
+                     columns=   ,
+                     values=     ,
+                     aggfunc=     )
 
 
     
