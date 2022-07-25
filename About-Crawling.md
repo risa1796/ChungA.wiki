@@ -33,7 +33,7 @@ re 모듈을 제공
 
 ***
 
-#### HTML의 구조  및 태그
+# HTML의 구조  및 태그
 - 구조
  - \<!Doctype html> : HTML5 문서를 선언하는 구문
  - \<html></html> : HTML 문서의 시작과 끝
