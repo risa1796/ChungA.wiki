@@ -124,11 +124,3 @@ robots.txt 파일을 파싱하는 모듈
 
 
 ***
-
-# HTML의 구조  및 태그
-- 구조
- - \<!Doctype html> : HTML5 문서를 선언하는 구문
- - \<html></html> : HTML 문서의 시작과 끝
- - \<head></head> : CSS, JavaScript, meta, title 정보들을 설정
- - \<body></body> : 실제 홈페이지 화면을 나타내는 부분
-
