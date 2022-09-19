@@ -32,15 +32,68 @@ print("예측 정확도: {0:.4f}".format(accuracy_score(y_test,pred))) # y_test 
 
 
 `import numpy as np`
+
 `from sklearn.model_selection import cross_val_score`
+
 `scores = cross_val_score(rf_clf, X, y, scoring='accuracy',cv=5)`
+
 `print('정확도:',np.round(scores,4))`
 `print('평균 정확도:',round(np.mean(scores),4))`
 
+    - Unbalanced data일 경우에는 : stratified fold를 사용해야함. 대신 회기 모델에서는 사용이 힘듬, 왜냐하면 회귀의 결정값은 이산값 형태의 레이블이 아니라
+      연속된 숫자값이기 때문에 결정값별로 분포를 정하는 의미가 없다. 
+
+## Stratified Fold 
+    - cross_val_score() : 내부적으로 StratifiedKFold를 이용함 
+
+`from sklearn.tree import DecisionTreeClassifier`
+`from sklearn.model_selection import cross_val_score, cross_validate`
+`from sklearn.datasets import load_iris`
 
 
-    - Unbalanced data일 경우에는 : stratified fold를 사용해야함. 대신 회기 모델에서는 사용이 힘듬, 왜냐하면 값을 예측해야하니깐  
+`iris_data = load_iris()`
+`dt_clf = DecisionTree Classifier(random_state =156)`
+
+`data = iris_data.data`
+`label = iris_data.target`
+
+`#성능 지표는 정확도, 교차 검증 세트는 3개`
+`scores = cross_val_score(dt_clf, data, label, scoring='accuracy', cv=3)`
+
+`print('교차 검증별 정확도:', np.round(scores,4))`
+
+`print('평균 검증 정확도:', np.round(np.mean(scores),4))`
+
 
 ## GridSearchcv: 
 하이퍼 파라미터: 분석가가 모델의 성능을 최적으로 개선하기 위해서 정의하는 규제 
  
+`## 교차검증 및 하이퍼파라미터 튜닝`
+`import warnings`
+`warnings.filterwarnings('ignore')`
+`from sklearn.model_selection import GridSearchCV`
+
+`params = {'n_estimators':[50,100,200],`
+         `'max_depth':[2, 4, 6, 8, 10],`
+         `'min_samples_leaf':[2,8,14,20],`
+         `'min_samples_split':[2,8.14,20]}`
+
+`rf_dclf = GridSearchCV(rf_clf, param_grid=params,cv=5,refit=True)`
+
+`rf_dclf.fit(X_train,y_train)`
+
+`print(rf_dclf)`
+
+`print('최적 하이퍼파라미터:',rf_dclf.best_params_)`
+
+`print('최고 정확도:', rf_dclf.best_score_)`
+
+`best_rclf = rf_dclf.best_estimator_`
+
+`print(best_rclf)`
+
+`rclf_pred = best_rclf.predict(X_test)`
+
+`rclf_pred_proba = best_rclf.predict_proba(X_test)[:,1]`
+
+`get_clf_eval(y_test,rclf_pred,rclf_pred_proba)`
